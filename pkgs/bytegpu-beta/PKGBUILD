@@ -8,7 +8,7 @@
 # Keep depends/optdepends in sync with packaging/arch-repo/bytegpu/PKGBUILD.
 # pacman versions can't hold "-", so v1.3.0-beta.1 becomes 1.3.0beta.1, which sorts before 1.3.0.
 pkgname=bytegpu-beta
-pkgver=1.4.2
+pkgver=1.5.0
 pkgrel=1
 _ver="${pkgver/beta/-beta}"
 pkgdesc="Logic-circuit puzzle game: build a GPU from a single NAND gate (pre-release)"
@@ -23,7 +23,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # .NET and Skia ship prebuilt; stripping them can break the app.
 options=('!strip' '!debug')
 source=("ByteGPU-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/ByteGPU-$_ver-linux-x64.tar.gz")
-sha256sums=('37612e2f680b3f795fbe1c11a6175c358faed584111c9d8a6ed63ade5acfd2e9')
+sha256sums=('c4ddc747f1d8442b7d9c6fbef773b515a2d1870df02d73aec516748769c6f62e')
 
 package() {
   cd "ByteGPU-$_ver-linux-x64"
