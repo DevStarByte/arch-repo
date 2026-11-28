@@ -30,10 +30,16 @@ Updates arrive with `sudo pacman -Syu`.
 
 ## Packages
 
+<!-- packages:start -->
+
 | Package | Description |
 |---------|-------------|
 | [byteforge](pkgs/byteforge) | The latest stable ByteForge release: a modular, themeable IDE for C# built with Rust and GPUI. Also run `dotnet tool install -g csharp-ls`. |
 | [byteforge-beta](pkgs/byteforge-beta) | The newest ByteForge build, pre-release or stable, whichever is newer. Replaces `byteforge`. |
+| [bytegpu](pkgs/bytegpu) | Logic-circuit puzzle game: build a GPU from a single NAND gate |
+| [bytegpu-beta](pkgs/bytegpu-beta) | Logic-circuit puzzle game: build a GPU from a single NAND gate (pre-release) |
+
+<!-- packages:end -->
 
 `pacman -Si <package>` shows the version the repo carries.
 
@@ -69,6 +75,11 @@ devstarbyte.asc                               public signing key
    whose version isn't in `x86_64/` yet, in an Arch container, adds it with
    `repo-add` and commits it back. Computers pick it up on their next
    `pacman -Syu`.
+
+The workflow also keeps the [Packages](#packages) table in step with `pkgs/`
+(`.github/scripts/update-readme.sh`): a new package gets a row with its
+`pkgdesc`, a removed one loses its row. Rows already there are left alone, so
+edit a description in the table by hand and it sticks.
 
 To build by hand instead: `cd pkgs/<name> && makepkg -si`.
 
