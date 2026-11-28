@@ -9,7 +9,7 @@
 # It repackages the self-contained Linux build from the GitHub release (no .NET needed): Arch's own
 # dotnet-sdk can't build .NET 11 yet. pacman updates it; the in-game updater stays out of the way.
 pkgname=bytegpu
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Logic-circuit puzzle game: build a GPU from a single NAND gate"
 conflicts=('bytegpu-beta')
@@ -22,7 +22,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # .NET and Skia ship prebuilt; stripping them can break the app.
 options=('!strip' '!debug')
 source=("ByteGPU-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/ByteGPU-$pkgver-linux-x64.tar.gz")
-sha256sums=('2b66ba74e497469c4ef66711ab48e605a49951e7f6af6171dfcb3feda4c80f45')
+sha256sums=('7d80b517bfdb79659e98f8bdd4fd4157a9152ab0d6c9ad433cb9980e8173eb26')
 
 package() {
   cd "ByteGPU-$pkgver-linux-x64"
