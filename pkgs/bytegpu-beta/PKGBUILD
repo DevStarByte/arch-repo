@@ -1,0 +1,44 @@
+# Maintainer: DevStarByte <devstarbyte@protonmail.com>
+#
+# bytegpu-beta in the [devstarbyte] pacman repo (DevStarByte/arch-repo): the newest ByteGPU build,
+# pre-release (v*-beta.N) or stable (vX.Y.Z), whichever is newer. It replaces an installed bytegpu package.
+# Source of truth: packaging/arch-repo/bytegpu-beta/PKGBUILD in DevStarByte/ByteGPU. The release workflow
+# copies it to arch-repo's pkgs/bytegpu-beta/ with pkgver and the tarball checksum set on every version tag,
+# and arch-repo builds, signs and publishes it. Edit it in ByteGPU, not in arch-repo.
+# Keep depends/optdepends in sync with packaging/arch-repo/bytegpu/PKGBUILD.
+# pacman versions can't hold "-", so v1.3.0-beta.1 becomes 1.3.0beta.1, which sorts before 1.3.0.
+pkgname=bytegpu-beta
+pkgver=1.2.0
+pkgrel=1
+_ver="${pkgver/beta/-beta}"
+pkgdesc="Logic-circuit puzzle game: build a GPU from a single NAND gate (pre-release)"
+provides=("bytegpu=$pkgver")
+conflicts=('bytegpu')
+arch=('x86_64')
+url="https://github.com/DevStarByte/ByteGPU"
+license=('LicenseRef-PolyForm-Strict-1.0.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxcursor' 'libxi')
+optdepends=('libpulse: sound through PulseAudio or PipeWire'
+            'alsa-lib: sound through ALSA')
+# .NET and Skia ship prebuilt; stripping them can break the app.
+options=('!strip' '!debug')
+source=("ByteGPU-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/ByteGPU-$_ver-linux-x64.tar.gz")
+sha256sums=('381d04fe401a36382664ff0ce679a61ee84e7d56ec1d0db42e7c74669f674048')
+
+package() {
+  cd "ByteGPU-$_ver-linux-x64"
+  install -dm755 "$pkgdir/usr/lib/bytegpu"
+  cp -r --no-preserve=ownership . "$pkgdir/usr/lib/bytegpu/"
+  rm -rf "$pkgdir/usr/lib/bytegpu/linux"
+  chmod 755 "$pkgdir/usr/lib/bytegpu/ByteGPU"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/bytegpu/ByteGPU "$pkgdir/usr/bin/bytegpu"
+  install -Dm644 linux/bytegpu.desktop "$pkgdir/usr/share/applications/bytegpu.desktop"
+  local size
+  for size in 16 32 48 64 128 256 512; do
+    install -Dm644 linux/icons/bytegpu-$size.png "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/bytegpu.png"
+  done
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/bytegpu/LICENSE.md"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/bytegpu/THIRD_PARTY_NOTICES.md"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/bytegpu/README.md"
+}

@@ -1,0 +1,43 @@
+# Maintainer: DevStarByte <devstarbyte@protonmail.com>
+#
+# bytegpu in the [devstarbyte] pacman repo (DevStarByte/arch-repo): the latest stable ByteGPU release.
+# Source of truth: packaging/arch-repo/bytegpu/PKGBUILD in DevStarByte/ByteGPU. The release workflow
+# copies it to arch-repo's pkgs/bytegpu/ with pkgver and the tarball checksum set on every stable tag
+# (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in ByteGPU, not in arch-repo.
+# Keep depends/optdepends in sync with packaging/arch-repo/bytegpu-beta/PKGBUILD.
+#
+# It repackages the self-contained Linux build from the GitHub release (no .NET needed): Arch's own
+# dotnet-sdk can't build .NET 11 yet. pacman updates it; the in-game updater stays out of the way.
+pkgname=bytegpu
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Logic-circuit puzzle game: build a GPU from a single NAND gate"
+conflicts=('bytegpu-beta')
+arch=('x86_64')
+url="https://github.com/DevStarByte/ByteGPU"
+license=('LicenseRef-PolyForm-Strict-1.0.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxcursor' 'libxi')
+optdepends=('libpulse: sound through PulseAudio or PipeWire'
+            'alsa-lib: sound through ALSA')
+# .NET and Skia ship prebuilt; stripping them can break the app.
+options=('!strip' '!debug')
+source=("ByteGPU-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/ByteGPU-$pkgver-linux-x64.tar.gz")
+sha256sums=('381d04fe401a36382664ff0ce679a61ee84e7d56ec1d0db42e7c74669f674048')
+
+package() {
+  cd "ByteGPU-$pkgver-linux-x64"
+  install -dm755 "$pkgdir/usr/lib/bytegpu"
+  cp -r --no-preserve=ownership . "$pkgdir/usr/lib/bytegpu/"
+  rm -rf "$pkgdir/usr/lib/bytegpu/linux"
+  chmod 755 "$pkgdir/usr/lib/bytegpu/ByteGPU"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/bytegpu/ByteGPU "$pkgdir/usr/bin/bytegpu"
+  install -Dm644 linux/bytegpu.desktop "$pkgdir/usr/share/applications/bytegpu.desktop"
+  local size
+  for size in 16 32 48 64 128 256 512; do
+    install -Dm644 linux/icons/bytegpu-$size.png "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/bytegpu.png"
+  done
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
