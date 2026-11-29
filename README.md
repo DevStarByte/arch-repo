@@ -34,6 +34,8 @@ Updates arrive with `sudo pacman -Syu`.
 
 | Package | Description |
 |---------|-------------|
+| [bytecpu-beta](pkgs/bytecpu-beta) | Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release) |
+| [bytecpu](pkgs/bytecpu) | Logic-circuit puzzle game: build a CPU from a single NAND gate |
 | [byteforge-beta](pkgs/byteforge-beta) | The newest ByteForge build, pre-release or stable, whichever is newer. Replaces `byteforge`. |
 | [byteforge](pkgs/byteforge) | The latest stable ByteForge release: a modular, themeable IDE for C# built with Rust and GPUI. Also run `dotnet tool install -g csharp-ls`. |
 | [bytegpu-beta](pkgs/bytegpu-beta) | Logic-circuit puzzle game: build a GPU from a single NAND gate (pre-release) |
