@@ -1,0 +1,43 @@
+# Maintainer: DevStarByte <devstarbyte@protonmail.com>
+#
+# bytecpu in the [devstarbyte] pacman repo (DevStarByte/arch-repo): the latest stable ByteCPU release.
+# Source of truth: packaging/arch-repo/bytecpu/PKGBUILD in DevStarByte/ByteCPU. The release workflow
+# copies it to arch-repo's pkgs/bytecpu/ with pkgver and the tarball checksum set on every stable tag
+# (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in ByteCPU, not in arch-repo.
+# Keep depends/optdepends in sync with packaging/arch-repo/bytecpu-beta/PKGBUILD.
+#
+# It repackages the self-contained Linux build from the GitHub release (no .NET needed): Arch's own
+# dotnet-sdk can't build .NET 11 yet. pacman updates it; the in-game updater stays out of the way.
+pkgname=bytecpu
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Logic-circuit puzzle game: build a CPU from a single NAND gate"
+conflicts=('bytecpu-beta')
+arch=('x86_64')
+url="https://github.com/DevStarByte/ByteCPU"
+license=('LicenseRef-PolyForm-Strict-1.0.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxcursor' 'libxi')
+optdepends=('libpulse: sound through PulseAudio or PipeWire'
+            'alsa-lib: sound through ALSA')
+# .NET and Skia ship prebuilt; stripping them can break the app.
+options=('!strip' '!debug')
+source=("ByteCPU-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/ByteCPU-$pkgver-linux-x64.tar.gz")
+sha256sums=('5bcee2501a1aef931acd39ca87d82c14d2e61cf5fb4399d8689ff5a63235c81c')
+
+package() {
+  cd "ByteCPU-$pkgver-linux-x64"
+  install -dm755 "$pkgdir/usr/lib/bytecpu"
+  cp -r --no-preserve=ownership . "$pkgdir/usr/lib/bytecpu/"
+  rm -rf "$pkgdir/usr/lib/bytecpu/linux"
+  chmod 755 "$pkgdir/usr/lib/bytecpu/ByteCPU"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/bytecpu/ByteCPU "$pkgdir/usr/bin/bytecpu"
+  install -Dm644 linux/bytecpu.desktop "$pkgdir/usr/share/applications/bytecpu.desktop"
+  local size
+  for size in 16 32 48 64 128 256 512; do
+    install -Dm644 linux/icons/bytecpu-$size.png "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/bytecpu.png"
+  done
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
