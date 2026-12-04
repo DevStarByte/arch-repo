@@ -9,7 +9,7 @@
 # It repackages the self-contained Linux build from the GitHub release (no .NET needed): Arch's own
 # dotnet-sdk can't build .NET 11 yet. pacman updates it; the in-game updater stays out of the way.
 pkgname=bytememory
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Logic-circuit puzzle game: build computer memory from a single NAND gate"
 conflicts=('bytememory-beta')
@@ -22,7 +22,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # .NET and Skia ship prebuilt; stripping them can break the app.
 options=('!strip' '!debug')
 source=("ByteMemory-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/ByteMemory-$pkgver-linux-x64.tar.gz")
-sha256sums=('2ad5bf441fdf2328e4d7c0f566d6cea1d2902a355bdc3cbbfde54700b8bf5ce6')
+sha256sums=('c8ee7e3c9d8c82317919ff7e70cdc2c987fb8c762517bb45ec1b1ad1a97035ed')
 
 package() {
   cd "ByteMemory-$pkgver-linux-x64"
