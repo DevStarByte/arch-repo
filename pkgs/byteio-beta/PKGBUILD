@@ -1,0 +1,44 @@
+# Maintainer: DevStarByte <devstarbyte@protonmail.com>
+#
+# byteio-beta in the [devstarbyte] pacman repo (DevStarByte/arch-repo): the newest ByteIO build,
+# pre-release (v*-beta.N) or stable (vX.Y.Z), whichever is newer. It replaces an installed byteio package.
+# Source of truth: packaging/arch-repo/byteio-beta/PKGBUILD in DevStarByte/ByteIO. The release workflow
+# copies it to arch-repo's pkgs/byteio-beta/ with pkgver and the tarball checksum set on every version tag,
+# and arch-repo builds, signs and publishes it. Edit it in ByteIO, not in arch-repo.
+# Keep depends/optdepends in sync with packaging/arch-repo/byteio/PKGBUILD.
+# pacman versions can't hold "-", so v1.3.0-beta.1 becomes 1.3.0beta.1, which sorts before 1.3.0.
+pkgname=byteio-beta
+pkgver=1.0.0
+pkgrel=1
+_ver="${pkgver/beta/-beta}"
+pkgdesc="Logic-circuit puzzle game: build I/O chips from a single NAND gate (pre-release)"
+provides=("byteio=$pkgver")
+conflicts=('byteio')
+arch=('x86_64')
+url="https://github.com/DevStarByte/ByteIO"
+license=('LicenseRef-PolyForm-Strict-1.0.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxcursor' 'libxi')
+optdepends=('libpulse: sound through PulseAudio or PipeWire'
+            'alsa-lib: sound through ALSA')
+# .NET and Skia ship prebuilt; stripping them can break the app.
+options=('!strip' '!debug')
+source=("ByteIO-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/ByteIO-$_ver-linux-x64.tar.gz")
+sha256sums=('477529f275fec421bf9ceabd0a55455ccd72f02059f44b1fcdcd54eeb161fb80')
+
+package() {
+  cd "ByteIO-$_ver-linux-x64"
+  install -dm755 "$pkgdir/usr/lib/byteio"
+  cp -r --no-preserve=ownership . "$pkgdir/usr/lib/byteio/"
+  rm -rf "$pkgdir/usr/lib/byteio/linux"
+  chmod 755 "$pkgdir/usr/lib/byteio/ByteIO"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/byteio/ByteIO "$pkgdir/usr/bin/byteio"
+  install -Dm644 linux/byteio.desktop "$pkgdir/usr/share/applications/byteio.desktop"
+  local size
+  for size in 16 32 48 64 128 256 512; do
+    install -Dm644 linux/icons/byteio-$size.png "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/byteio.png"
+  done
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/byteio/LICENSE.md"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/byteio/THIRD_PARTY_NOTICES.md"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/byteio/README.md"
+}
