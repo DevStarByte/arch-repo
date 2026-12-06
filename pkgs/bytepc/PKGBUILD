@@ -1,0 +1,43 @@
+# Maintainer: DevStarByte <devstarbyte@protonmail.com>
+#
+# bytepc in the [devstarbyte] pacman repo (DevStarByte/arch-repo): the latest stable BytePC release.
+# Source of truth: packaging/arch-repo/bytepc/PKGBUILD in DevStarByte/BytePC. The release workflow
+# copies it to arch-repo's pkgs/bytepc/ with pkgver and the tarball checksum set on every stable tag
+# (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in BytePC, not in arch-repo.
+# Keep depends/optdepends in sync with packaging/arch-repo/bytepc-beta/PKGBUILD.
+#
+# It repackages the self-contained Linux build from the GitHub release (no .NET needed): Arch's own
+# dotnet-sdk can't build .NET 11 yet. pacman updates it; the in-game updater stays out of the way.
+pkgname=bytepc
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Logic-circuit puzzle game: build a CPU from a single NAND gate"
+conflicts=('bytepc-beta')
+arch=('x86_64')
+url="https://github.com/DevStarByte/BytePC"
+license=('LicenseRef-PolyForm-Strict-1.0.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'libxrandr' 'libxcursor' 'libxi')
+optdepends=('libpulse: sound through PulseAudio or PipeWire'
+            'alsa-lib: sound through ALSA')
+# .NET and Skia ship prebuilt; stripping them can break the app.
+options=('!strip' '!debug')
+source=("BytePC-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/BytePC-$pkgver-linux-x64.tar.gz")
+sha256sums=('dd32f698551e242877218b171e34048360b0bf8f790bec8b945dddaa2c292339')
+
+package() {
+  cd "BytePC-$pkgver-linux-x64"
+  install -dm755 "$pkgdir/usr/lib/bytepc"
+  cp -r --no-preserve=ownership . "$pkgdir/usr/lib/bytepc/"
+  rm -rf "$pkgdir/usr/lib/bytepc/linux"
+  chmod 755 "$pkgdir/usr/lib/bytepc/BytePC"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /usr/lib/bytepc/BytePC "$pkgdir/usr/bin/bytepc"
+  install -Dm644 linux/bytepc.desktop "$pkgdir/usr/share/applications/bytepc.desktop"
+  local size
+  for size in 16 32 48 64 128 256 512; do
+    install -Dm644 linux/icons/bytepc-$size.png "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/bytepc.png"
+  done
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
