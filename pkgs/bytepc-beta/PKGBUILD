@@ -8,7 +8,7 @@
 # Keep depends/optdepends in sync with packaging/arch-repo/bytepc/PKGBUILD.
 # pacman versions can't hold "-", so v1.3.0-beta.1 becomes 1.3.0beta.1, which sorts before 1.3.0.
 pkgname=bytepc-beta
-pkgver=0.1.0beta.1
+pkgver=0.1.0beta.2
 pkgrel=1
 _ver="${pkgver/beta/-beta}"
 pkgdesc="Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release)"
@@ -23,7 +23,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # .NET and Skia ship prebuilt; stripping them can break the app.
 options=('!strip' '!debug')
 source=("BytePC-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/BytePC-$_ver-linux-x64.tar.gz")
-sha256sums=('0f95bfa16e0177f800775229b788ea94f7ce394ec7ac7999b936f18b8d4a0229')
+sha256sums=('31b06cf3b629ddec4637348981afebd64f35359cdbdaf9bcc7ca590a8fbc7451')
 
 package() {
   cd "BytePC-$_ver-linux-x64"
