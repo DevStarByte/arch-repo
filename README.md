@@ -45,6 +45,7 @@ Updates arrive with `sudo pacman -Syu`.
 | [bytememory-beta](pkgs/bytememory-beta) | Logic-circuit puzzle game: build computer memory from a single NAND gate (pre-release) |
 | [bytememory](pkgs/bytememory) | Logic-circuit puzzle game: build computer memory from a single NAND gate |
 | [bytepc-beta](pkgs/bytepc-beta) | Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release) |
+| [bytepc](pkgs/bytepc) | Logic-circuit puzzle game: build a CPU from a single NAND gate |
 | [whatsapp-tui](pkgs/whatsapp-tui) | WhatsApp in your terminal: no browser, no Electron |
 
 <!-- packages:end -->
