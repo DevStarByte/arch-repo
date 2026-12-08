@@ -5,7 +5,7 @@
 # workflow copies it to arch-repo's pkgs/whatsapp-tui/ with pkgver set to the tag on every stable tag
 # (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in WhatsAppTUI, not in arch-repo.
 pkgname=whatsapp-tui
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="WhatsApp in your terminal: no browser, no Electron"
 arch=('x86_64')
@@ -14,7 +14,8 @@ license=('MIT')
 # go-sqlite3 bundles SQLite, so only libc is needed at runtime
 depends=('glibc')
 makedepends=('git' 'go')
-optdepends=('chafa: sharper inline images (falls back to half blocks without it)')
+optdepends=('chafa: sharper inline images (falls back to half blocks without it)'
+            'libnotify: desktop notifications for new messages')
 options=('!debug')
 source=("whatsapp-tui::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
