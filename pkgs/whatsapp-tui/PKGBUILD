@@ -5,7 +5,7 @@
 # workflow copies it to arch-repo's pkgs/whatsapp-tui/ with pkgver set to the tag on every stable tag
 # (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in WhatsAppTUI, not in arch-repo.
 pkgname=whatsapp-tui
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="WhatsApp in your terminal: no browser, no Electron"
 arch=('x86_64')
@@ -23,7 +23,7 @@ sha256sums=('SKIP')
 build() {
   cd whatsapp-tui
   export CGO_CPPFLAGS="$CPPFLAGS" CGO_CFLAGS="$CFLAGS" CGO_CXXFLAGS="$CXXFLAGS" CGO_LDFLAGS="$LDFLAGS"
-  go build -trimpath -buildmode=pie -mod=readonly -modcacherw -ldflags "-linkmode=external" \
+  go build -trimpath -buildmode=pie -mod=readonly -modcacherw -ldflags "-linkmode=external -X main.version=v$pkgver" \
     -o whatsapp-tui ./cmd/whatsapp-tui
 }
 
@@ -40,7 +40,7 @@ package() {
   cat > "$pkgdir/usr/bin/whatsapp-tui" <<'SH'
 #!/bin/sh
 dir="${XDG_DATA_HOME:-$HOME/.local/share}/whatsapp-tui"
-mkdir -p "$dir" && cd "$dir" && exec /usr/lib/whatsapp-tui/whatsapp-tui "$@"
+umask 077 && mkdir -p "$dir" && cd "$dir" && exec /usr/lib/whatsapp-tui/whatsapp-tui "$@"
 SH
   chmod 755 "$pkgdir/usr/bin/whatsapp-tui"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
