@@ -5,7 +5,7 @@
 # workflow copies it to arch-repo's pkgs/whatsapp-tui/ with pkgver set to the tag on every stable tag
 # (vX.Y.Z), and arch-repo builds, signs and publishes it. Edit it in WhatsAppTUI, not in arch-repo.
 pkgname=whatsapp-tui
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="WhatsApp in your terminal: no browser, no Electron"
 arch=('x86_64')
