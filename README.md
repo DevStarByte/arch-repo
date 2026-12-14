@@ -34,6 +34,8 @@ Updates arrive with `sudo pacman -Syu`.
 
 | Package | Description |
 |---------|-------------|
+| [bytebuild-beta](pkgs/bytebuild-beta) | 3D construction-company game: bid on jobs and build up a town (pre-release) |
+| [bytebuild](pkgs/bytebuild) | 3D construction-company game: bid on jobs and build up a town |
 | [bytecpu-beta](pkgs/bytecpu-beta) | Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release) |
 | [bytecpu](pkgs/bytecpu) | Logic-circuit puzzle game: build a CPU from a single NAND gate |
 | [byteforge-beta](pkgs/byteforge-beta) | The newest ByteForge build, pre-release or stable, whichever is newer. Replaces `byteforge`. |
