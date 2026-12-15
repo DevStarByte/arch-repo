@@ -8,7 +8,7 @@
 # Keep depends/optdepends in sync with packaging/arch-repo/byterpg/PKGBUILD.
 # pacman versions can't hold "-", so v0.2.0-beta.1 becomes 0.2.0beta.1, which sorts before 0.2.0.
 pkgname=byterpg-beta
-pkgver=0.1.0beta.5
+pkgver=0.1.0beta.6
 pkgrel=1
 _ver="${pkgver/beta/-beta}"
 pkgdesc="Cozy co-op RPG: farm, make friends, explore and fight cute slimes together (pre-release)"
@@ -24,7 +24,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # Godot and .NET ship prebuilt; stripping them can break the game.
 options=('!strip' '!debug')
 source=("ByteRPG-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/ByteRPG-$_ver-linux-x64.tar.gz")
-sha256sums=('4228c4b9453af323478961da9a979492d6b5bb21d94635b9e3c43abf2df5d5c3')
+sha256sums=('2ecb961a38e535fd0d9481cea9f089f16f198e0955bb0b4640b51db6d7daee57')
 
 package() {
   cd "ByteRPG-$_ver-linux-x64"
