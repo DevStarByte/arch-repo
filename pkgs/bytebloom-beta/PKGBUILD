@@ -8,7 +8,7 @@
 # Keep depends/optdepends in sync with packaging/arch-repo/bytebloom/PKGBUILD.
 # pacman versions can't hold "-", so v0.2.0-beta.1 becomes 0.2.0beta.1, which sorts before 0.2.0.
 pkgname=bytebloom-beta
-pkgver=0.1.0beta.20
+pkgver=0.1.0beta.21
 pkgrel=1
 _ver="${pkgver/beta/-beta}"
 pkgdesc="Cozy co-op farming and village life: grow crops, make friends, explore and fight cute slimes together (pre-release)"
@@ -25,7 +25,7 @@ optdepends=('libpulse: sound through PulseAudio or PipeWire'
 # Godot and .NET ship prebuilt; stripping them can break the game.
 options=('!strip' '!debug')
 source=("Bytebloom-$_ver-linux-x64.tar.gz::$url/releases/download/v$_ver/Bytebloom-$_ver-linux-x64.tar.gz")
-sha256sums=('dc24e537d41cfae43ec04e93138580a29f2a818a1b4227dd672b01bbd53e2c76')
+sha256sums=('206f0621a1f42c15972aedce820f6928866afb4a6e686d1db4628dad8219d0ea')
 
 package() {
   cd "Bytebloom-$_ver-linux-x64"
