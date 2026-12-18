@@ -34,6 +34,7 @@ Updates arrive with `sudo pacman -Syu`.
 
 | Package | Description |
 |---------|-------------|
+| [bytebloom-beta](pkgs/bytebloom-beta) | Cozy co-op farming and village life: grow crops, make friends, explore and fight cute slimes together (pre-release) |
 | [bytebuild-beta](pkgs/bytebuild-beta) | 3D construction-company game: bid on jobs and build up a town (pre-release) |
 | [bytebuild](pkgs/bytebuild) | 3D construction-company game: bid on jobs and build up a town |
 | [bytecpu-beta](pkgs/bytecpu-beta) | Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release) |
@@ -48,7 +49,6 @@ Updates arrive with `sudo pacman -Syu`.
 | [bytememory](pkgs/bytememory) | Logic-circuit puzzle game: build computer memory from a single NAND gate |
 | [bytepc-beta](pkgs/bytepc-beta) | Logic-circuit puzzle game: build a CPU from a single NAND gate (pre-release) |
 | [bytepc](pkgs/bytepc) | Logic-circuit puzzle game: build a CPU from a single NAND gate |
-| [byterpg-beta](pkgs/byterpg-beta) | Cozy co-op RPG: farm, make friends, explore and fight cute slimes together (pre-release) |
 | [whatsapp-tui](pkgs/whatsapp-tui) | WhatsApp in your terminal: no browser, no Electron |
 
 <!-- packages:end -->
